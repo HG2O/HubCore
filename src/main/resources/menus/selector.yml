@@ -1,0 +1,60 @@
+# ╔══════════════════════════════════════════════════════╗
+# ║           OriHub - Sélecteur de jeux                 ║
+# ║   Modifie ce fichier pour personnaliser le menu.     ║
+# ╚══════════════════════════════════════════════════════╝
+#
+# Actions disponibles (une ou plusieurs par item) :
+#   CONSOLE:<commande>    → Exécutée par la console
+#   PLAYER:<commande>     → Exécutée par le joueur
+#   MESSAGE:<texte>       → Envoie un message au joueur
+#   OPEN:<nom_menu>       → Ouvre un autre menu
+#   CLOSE                 → Ferme le menu
+#
+# Placeholders : %player_name%
+
+title: "&8✦ &6&lSélecteur de jeux &8✦"
+rows: 3   # Nombre de lignes (1-6)
+
+# Item de remplissage des slots vides
+fill:
+  material: GRAY_STAINED_GLASS_PANE
+  name: " "
+
+# Items du menu (numéro = slot, de 0 à rows*9-1)
+items:
+  11:
+    material: GRASS_BLOCK
+    name: "&a&lSurvie"
+    lore:
+      - ""
+      - "&7Rejoins le monde survie"
+      - "&7et commence ton aventure !"
+      - ""
+      - "&e▶ Clique pour rejoindre"
+    actions:
+      - "CONSOLE:server survival"
+      - "CLOSE"
+
+  13:
+    material: NETHER_STAR
+    name: "&6&lHub"
+    lore:
+      - ""
+      - "&7Tu es déjà sur le Hub !"
+      - ""
+      - "&eClique pour fermer"
+    actions:
+      - "CLOSE"
+
+  15:
+    material: DIAMOND_SWORD
+    name: "&c&lPvP"
+    lore:
+      - ""
+      - "&7Affronte d'autres joueurs"
+      - "&7dans l'arène PvP !"
+      - ""
+      - "&e▶ Clique pour rejoindre"
+    actions:
+      - "CONSOLE:server pvp"
+      - "CLOSE"

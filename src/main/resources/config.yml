@@ -1,0 +1,173 @@
+# ╔══════════════════════════════════════════════════════╗
+# ║              OriHub - Configuration                  ║
+# ╚══════════════════════════════════════════════════════╝
+
+# ─── SPAWN ───────────────────────────────────────────────
+spawn:
+  world: world
+  x: 0.5
+  y: 64.0
+  z: 0.5
+  yaw: 0.0
+  pitch: 0.0
+  teleport-on-join: true
+  teleport-on-void: true
+  void-y: -64
+
+# ─── ÉTAT DU JOUEUR ──────────────────────────────────────
+player-settings:
+  gamemode: ADVENTURE
+  clear-effects: true
+
+# ─── PROTECTION DU MONDE ─────────────────────────────────
+world-protection:
+  enabled: true
+  no-damage: true
+  no-hunger: true
+  no-block-break: true
+  no-block-place: true
+  no-item-drop: true
+  no-item-pickup: true
+  no-pvp: true
+  no-fire: true
+  no-explosion: true
+  no-mob-spawn: true
+  no-mob-target: true
+  no-weather-change: true
+  no-leaf-decay: true
+  no-crop-grow: false
+  weather: CLEAR
+  always-day: true
+  fixed-time: 6000
+  protected-worlds:
+    - world
+    - world_the_end
+    - world_nether
+  # 0 = ender pearls complètement bloquées | >0 = cooldown en secondes
+  ender-pearl-cooldown: 3
+
+# ─── DOUBLE SAUT ─────────────────────────────────────────
+double-jump:
+  enabled: true
+  permission: hubcore.doublejump
+  vertical-boost: 0.8
+  horizontal-boost: 0.4
+  cooldown: 3            # secondes avant de pouvoir resauter
+  particles:
+    enabled: true
+    type: CLOUD          # Fumée blanche
+    count: 30
+    offset-x: 0.5
+    offset-y: 0.1
+    offset-z: 0.5
+    speed: 0.1
+  sound:
+    enabled: true
+    type: ENTITY_BLAZE_SHOOT
+    volume: 1.0
+    pitch: 1.5
+
+# ─── HOTBAR ──────────────────────────────────────────────
+# Types : COMMAND, CONSOLE_COMMAND, MESSAGE, TITLE, OPEN_MENU, NONE
+hotbar:
+  enabled: true
+  give-on-join: true
+  items:
+    compass:
+      slot: 0
+      material: COMPASS
+      name: "&6✦ &eNavigateur &6✦"
+      lore:
+        - "&7Clic droit pour ouvrir"
+        - "&7le sélecteur de jeux"
+      enchanted: false
+      right-click:
+        type: OPEN_MENU
+        value: "selector"
+        sound: UI_BUTTON_CLICK
+        sound-volume: 1.0
+        sound-pitch: 1.0
+      left-click:
+        type: NONE
+
+    visibility:
+      slot: 4
+      material: ENDER_EYE
+      name: "&b✦ &3Joueurs &b✦"
+      lore:
+        - "&7Clic droit pour"
+        - "&7afficher/masquer les joueurs"
+      enchanted: false
+      right-click:
+        type: COMMAND
+        value: "visibility"
+        sound: ENTITY_ENDERMAN_TELEPORT
+        sound-volume: 0.5
+        sound-pitch: 1.2
+      left-click:
+        type: NONE
+
+# ─── MESSAGES AUTOMATIQUES ───────────────────────────────
+# Placeholders : %player_name%, %server_online%, %server_max%
+# Multi-lignes  : séparez avec | dans un même message
+auto-messages:
+  enabled: true
+  groups:
+
+    pub:
+      enabled: true
+      interval: 120       # secondes
+      random: false       # false = séquentiel | true = aléatoire
+      messages:
+        - "&8[&6OriHub&8] &eVotez sur &fvote.oricube.fr !"
+        - "&8[&6OriHub&8] &eRejoignez notre Discord &8: &fdiscord.gg/oricube"
+        - "&8[&6OriHub&8] &7En ligne &8: &a%server_online% &7joueur(s)"
+
+    tips:
+      enabled: true
+      interval: 60
+      random: true
+      messages:
+        - "&8[&eTips&8] &7Double-sautez avec &fEspace x2 &7dans la hotbar !"
+        - "&8[&eTips&8] &7Utilisez &f/hub &7pour revenir au spawn."
+        - "&8[&eTips&8] &7Masquez les joueurs avec l'&fŒil d'Ender&7."
+        - "&8[&eTips&8] &7Rejoignez &fSurvie &7ou &fPvP &7via la Boussole !"
+
+# ─── SCOREBOARD ──────────────────────────────────────────
+scoreboard:
+  enabled: true
+  update-interval: 20
+  title:
+    - "&6&l✦ &e&lORICUBE &6&l✦"
+    - "&e&l✦ &6&lORICUBE &e&l✦"
+  title-animation-interval: 10
+  lines:
+    1: "&7&m────────────"
+    2: " &7Joueur: &f%player_name%"
+    3: " &7En ligne: &a%server_online%"
+    4: " &7Ping: &f%player_ping%ms"
+    5: "&7&m────────────"
+    6: " &ewww.oricube.fr"
+    7: "&7&m────────────"
+
+# ─── TABLIST ─────────────────────────────────────────────
+tablist:
+  enabled: false
+
+# ─── BOSSBAR ─────────────────────────────────────────────
+bossbar:
+  enabled: false
+  title: "&6&l✦ &eBienvenue sur Oricube &6&l✦"
+  color: YELLOW
+  style: SOLID
+  progress: 1.0
+  duration: 0
+
+# ─── VANISH ──────────────────────────────────────────────
+vanish:
+  hide-from-tab: true
+  fake-quit-message: true
+
+# ─── VISIBILITÉ ──────────────────────────────────────────
+visibility:
+  default: true

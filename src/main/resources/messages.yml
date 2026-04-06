@@ -1,0 +1,91 @@
+# ╔══════════════════════════════════════════════════════╗
+# ║              OriHub - Messages                       ║
+# ║  Tous les messages du plugin sont ici.               ║
+# ╚══════════════════════════════════════════════════════╝
+
+# Placeholders : %player_name%, %server_online%, %server_max%
+
+# ─── CONNEXION ───────────────────────────────────────────
+join:
+  # Message affiché dans le chat à la connexion.
+  # Modifiez librement les lignes ci-dessous !
+  chat-message:
+    enabled: true
+    lines:
+      - ""
+      - "&8&m                                        "
+      - "   &6&lOricube &8» &eBon jeux ! !"
+      - ""
+      - "   &7» &fIP &8: &aplay.oricube.fr"
+      - "   &7» &fSite &8: &awww.oricube.fr"
+      - "   &7» &fDiscord &8: &adiscord.gg/oricube"
+      - ""
+      - "&8&m                                        "
+      - ""
+  # Son joué à la connexion
+  sound:
+    enabled: true
+    type: ENTITY_PLAYER_LEVELUP
+    volume: 1.0
+    pitch: 1.0
+
+# ─── DÉCONNEXION ─────────────────────────────────────────
+quit:
+  enabled: false
+  message: "&8[&c-&8] &7%player_name% &fa quitté le serveur."
+
+# ─── DOUBLE SAUT ─────────────────────────────────────────
+double-jump:
+  cooldown: "&cDouble saut en recharge : &e{time}s"
+  disabled: "&cLe double saut est désactivé."
+
+# ─── VOL ─────────────────────────────────────────────────
+fly:
+  enabled: "&aVol activé."
+  disabled: "&cVol désactivé."
+  enabled-other: "&aVol activé pour &e{player}&a."
+  disabled-other: "&cVol désactivé pour &e{player}&c."
+
+# ─── VANISH ──────────────────────────────────────────────
+vanish:
+  enabled: "&aVous êtes maintenant invisible."
+  disabled: "&eVous êtes maintenant visible."
+  enabled-other: "&aVanish activé pour &e{player}&a."
+  disabled-other: "&cVanish désactivé pour &e{player}&c."
+
+# ─── VISIBILITÉ ──────────────────────────────────────────
+visibility:
+  hidden: "&cJoueurs masqués."
+  shown: "&aJoueurs affichés."
+
+# ─── ANTI-VOID ───────────────────────────────────────────
+void:
+  teleport: "&eVous avez été téléporté au spawn."
+
+# ─── ENDER PEARL ─────────────────────────────────────────
+ender-pearl:
+  cooldown: "&cEnder Pearl en recharge : &e{time}s"
+
+# ─── SYSTÈME ─────────────────────────────────────────────
+system:
+  prefix: "&8[&6OriHub&8] &r"
+  no-permission: "&cVous n'avez pas la permission."
+  player-only: "&cCette commande est réservée aux joueurs."
+  player-not-found: "&cJoueur introuvable : &e{player}"
+  reload-success: "&aConfiguration rechargée avec succès !"
+  reload-error: "&cErreur lors du rechargement. Consultez la console."
+  spawn-set: "&aSpawn défini à votre position !"
+
+# ─── HUB ─────────────────────────────────────────────────
+hub:
+  teleported: "{prefix}&aTéléportation au spawn..."
+  no-spawn: "{prefix}&cLe spawn n'est pas configuré."
+
+# ─── INFOS (/hubcore info) ───────────────────────────────
+info:
+  header: "&8&m──────────────────────"
+  line1: "  &6OriHub &7v{version}"
+  line2: "  &7Auteur: &fOricube"
+  line3: "  &7Joueurs: &f{online}/{max}"
+  line4: "  &7PAPI: {papi_status}"
+  footer: "&8&m──────────────────────"

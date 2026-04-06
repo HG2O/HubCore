@@ -1,0 +1,52 @@
+name: OriHub
+version: '${project.version}'
+main: fr.hubcore.HubCore
+api-version: '1.21'
+description: Plugin Hub Oricube
+authors: [ OricubeDev ]
+website: https://github.com/hubcore
+
+softdepend:
+  - PlaceholderAPI
+
+commands:
+  hub:
+    description: Téléporte au spawn
+    usage: /hub
+    aliases: [ lobby, spawn ]
+  hubcore:
+    description: Commandes d'administration HubCore
+    usage: /hubcore <reload|info|setspawn>
+    permission: hubcore.admin
+  fly:
+    description: Activer/désactiver le vol
+    usage: /fly [joueur]
+    permission: hubcore.fly
+  vanish:
+    description: Se rendre invisible
+    usage: /vanish [joueur]
+    permission: hubcore.vanish
+  visibility:
+    description: Afficher/masquer les joueurs
+    usage: /visibility
+    aliases: [ vis, players ]
+
+permissions:
+  hubcore.admin:
+    description: Accès aux commandes admin
+    default: op
+  hubcore.fly:
+    description: Accès au vol
+    default: op
+  hubcore.vanish:
+    description: Accès au vanish
+    default: op
+  hubcore.doublejump:
+    description: Accès au double saut
+    default: true
+  hubcore.visibility:
+    description: Toggle la visibilité des joueurs
+    default: true
+  hubcore.bypass.worldprotection:
+    description: Bypass la protection du monde
+    default: op
