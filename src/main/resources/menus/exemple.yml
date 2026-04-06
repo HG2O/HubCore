@@ -1,0 +1,87 @@
+# ╔══════════════════════════════════════════════════╗
+# ║        HubCore - Menu personnalisé               ║
+# ║  Copiez ce fichier pour créer de nouveaux menus  ║
+# ║  Le nom du fichier = ID du menu (ex: selector)   ║
+# ╚══════════════════════════════════════════════════╝
+#
+# ACTIONS DISPONIBLES :
+#   [COMMAND] cmd          → Exécuter une commande en tant que joueur
+#   [CONSOLE] cmd          → Exécuter une commande en tant que console
+#   [MESSAGE] texte        → Envoyer un message au joueur
+#   [BROADCAST] texte      → Diffuser un message à tous
+#   [TITLE] titre;sous;fi;stay;fo → Afficher un titre
+#   [ACTIONBAR] texte      → Message dans la barre d'action
+#   [SOUND] NOM;volume;pitch → Jouer un son
+#   [MENU] menuId          → Ouvrir un autre menu
+#   [CLOSE]                → Fermer l'inventaire
+#   [BUNGEE] serveur       → Envoyer sur un serveur BungeeCord
+#
+# PLACEHOLDERS INTÉGRÉS : %player%, %online%, %online_max%
+# PLACEHOLDERS PAPI     : %player_name%, %player_ping%, etc.
+
+# Titre du menu (supporte les codes couleur &)
+title: "&8&l✦ &6&lSélecteur de Jeux &8&l✦"
+
+# Nombre de slots (9, 18, 27, 36, 45 ou 54)
+slots: 27
+
+# Rafraîchissement automatique (utile pour les placeholders)
+refresh:
+  enabled: false
+  rate: 40   # en ticks
+
+items:
+
+  # Remplissage (slot: -1 = tous les slots vides)
+  filler:
+    material: GRAY_STAINED_GLASS_PANE
+    slot: -1
+    name: " "
+
+  # ── Item Survie ────────────────────────────
+  survival:
+    material: GRASS_BLOCK
+    slot: 11
+    amount: 1
+    glow: false
+    display_name: "&a&lSurvie"
+    lore:
+      - "&7Rejoindre le serveur Survie"
+      - ""
+      - "&eEn ligne: &a%online% joueurs"
+      - ""
+      - "&7▶ Cliquez pour rejoindre"
+    actions:
+      - "[CLOSE]"
+      - "[MESSAGE] &7Connexion à &aSurvie..."
+      - "[BUNGEE] survival"
+
+  # ── Item Factions ──────────────────────────
+  factions:
+    material: TNT
+    slot: 13
+    amount: 1
+    glow: true
+    display_name: "&c&lFactions"
+    lore:
+      - "&7Rejoindre le serveur Factions"
+      - ""
+      - "&7▶ Cliquez pour rejoindre"
+    actions:
+      - "[CLOSE]"
+      - "[SOUND] ENTITY_ENDERMAN_TELEPORT;1.0;1.2"
+      - "[MESSAGE] &7Connexion à &cFactions..."
+      - "[BUNGEE] factions"
+
+  # ── Item Hub (retour) ──────────────────────
+  hub:
+    material: NETHER_STAR
+    slot: 15
+    amount: 1
+    glow: true
+    display_name: "&d&lHub"
+    lore:
+      - "&7Retourner au Hub"
+    actions:
+      - "[CLOSE]"
+      - "[COMMAND] hub"

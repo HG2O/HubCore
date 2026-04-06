@@ -1,9 +1,9 @@
-name: OriHub
+name: HubCore
 version: '${project.version}'
 main: fr.hubcore.HubCore
 api-version: '1.21'
-description: Plugin Hub Oricube
-authors: [ OricubeDev ]
+description: Plugin Hub optimisé - Alternative à DeluxeHub
+authors: [ HubCore ]
 website: https://github.com/hubcore
 
 softdepend:
@@ -50,3 +50,6 @@ permissions:
   hubcore.bypass.worldprotection:
     description: Bypass la protection du monde
     default: op
+
+channels:
+  - "BungeeCord"

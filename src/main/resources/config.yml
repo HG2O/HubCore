@@ -1,8 +1,9 @@
-# ╔══════════════════════════════════════════════════════╗
-# ║              OriHub - Configuration                  ║
-# ╚══════════════════════════════════════════════════════╝
+# ╔═══════════════════════════════════════════╗
+# ║           HubCore Configuration           ║
+# ║     Alternative optimisée à DeluxeHub     ║
+# ╚═══════════════════════════════════════════╝
 
-# ─── SPAWN ───────────────────────────────────────────────
+# ─── SPAWN ───────────────────────────────────
 spawn:
   world: world
   x: 0.5
@@ -10,68 +11,83 @@ spawn:
   z: 0.5
   yaw: 0.0
   pitch: 0.0
+  # Téléporter au spawn à la connexion
   teleport-on-join: true
+  # Téléporter au spawn quand le joueur tombe dans le vide
   teleport-on-void: true
   void-y: -64
 
-# ─── ÉTAT DU JOUEUR ──────────────────────────────────────
+# ─── ÉTAT DU JOUEUR À LA CONNEXION ───────────
 player-settings:
-  gamemode: ADVENTURE
-  clear-effects: true
+  gamemode: ADVENTURE          # SURVIVAL, CREATIVE, ADVENTURE, SPECTATOR
+  health: 20.0
+  food: 20
+  clear-inventory: false       # Vider l'inventaire à la connexion
+  clear-effects: true          # Retirer les effets de potion
+  allow-flight: false          # Autoriser le vol par défaut (hors double-jump)
+  # Sauvegarder & restaurer l'inventaire (pour mini-jeux)
+  save-inventory: false
 
-# ─── PROTECTION DU MONDE ─────────────────────────────────
+# ─── PROTECTION DU MONDE ─────────────────────
 world-protection:
   enabled: true
-  no-damage: true
-  no-hunger: true
-  no-block-break: true
-  no-block-place: true
-  no-item-drop: true
-  no-item-pickup: true
-  no-pvp: true
-  no-fire: true
-  no-explosion: true
-  no-mob-spawn: true
-  no-mob-target: true
-  no-weather-change: true
-  no-leaf-decay: true
-  no-crop-grow: false
-  weather: CLEAR
-  always-day: true
-  fixed-time: 6000
+  no-damage: true              # Pas de dégâts
+  no-hunger: true              # Pas de faim
+  no-block-break: true         # Pas de casse de blocs
+  no-block-place: true         # Pas de pose de blocs
+  no-item-drop: true           # Pas de drop d'items
+  no-item-pickup: true         # Pas de ramassage d'items
+  no-pvp: true                 # Pas de PVP
+  no-fire: true                # Pas de propagation du feu
+  no-explosion: true           # Pas d'explosions
+  no-mob-spawn: true           # Pas de spawn de mobs
+  no-mob-target: true          # Les mobs n'attaquent pas
+  no-weather-change: true      # Bloquer les changements météo
+  weather: CLEAR               # CLEAR, RAIN, STORM
+  always-day: true             # Toujours le jour
+  fixed-time: 6000             # Heure fixe (0=aube, 6000=midi, 12000=coucher, 18000=nuit)
+  no-leaf-decay: true          # Pas de chute des feuilles
+  no-crop-grow: false          # Bloquer la croissance des cultures
+  # Mondes protégés (laisser vide = monde courant du joueur)
   protected-worlds:
     - world
     - world_the_end
     - world_nether
-  # 0 = ender pearls complètement bloquées | >0 = cooldown en secondes
-  ender-pearl-cooldown: 3
 
-# ─── DOUBLE SAUT ─────────────────────────────────────────
+# ─── DOUBLE SAUT ─────────────────────────────
 double-jump:
   enabled: true
   permission: hubcore.doublejump
+  # Multiplicateur de puissance (1.0 = normal)
+  strength-multiplier: 1.0
   vertical-boost: 0.8
   horizontal-boost: 0.4
-  cooldown: 3            # secondes avant de pouvoir resauter
+  # Cooldown en secondes (0 = désactivé)
+  cooldown: 3
+  # Particules au double saut
   particles:
     enabled: true
-    type: CLOUD          # Fumée blanche
+    type: CLOUD                # https://jd.papermc.io/paper/1.21/org/bukkit/Particle.html
     count: 30
     offset-x: 0.5
     offset-y: 0.1
     offset-z: 0.5
     speed: 0.1
+  # Son au double saut
   sound:
     enabled: true
     type: ENTITY_BLAZE_SHOOT
     volume: 1.0
     pitch: 1.5
+  # Message d'action bar quand en cooldown
+  cooldown-message: "&cDouble saut en recharge : &e{time}s"
 
-# ─── HOTBAR ──────────────────────────────────────────────
-# Types : COMMAND, CONSOLE_COMMAND, MESSAGE, TITLE, OPEN_MENU, NONE
+# ─── ITEMS DE LA BARRE D'ACTION ──────────────
 hotbar:
   enabled: true
+  # Donner les items à la connexion
   give-on-join: true
+  # Items (slot: 0-8)
   items:
     compass:
       slot: 0
@@ -81,12 +97,14 @@ hotbar:
         - "&7Clic droit pour ouvrir"
         - "&7le sélecteur de jeux"
       enchanted: false
+      # Actions au clic droit
       right-click:
-        type: OPEN_MENU
-        value: "selector"
+        type: COMMAND            # COMMAND, MESSAGE, OPEN_MENU, SOUND, TITLE, NONE
+        command: "selector"      # Commande à exécuter (sans /)
         sound: UI_BUTTON_CLICK
         sound-volume: 1.0
         sound-pitch: 1.0
+      # Actions au clic gauche
       left-click:
         type: NONE
 
@@ -100,74 +118,170 @@ hotbar:
       enchanted: false
       right-click:
         type: COMMAND
-        value: "visibility"
+        command: "visibility"
         sound: ENTITY_ENDERMAN_TELEPORT
         sound-volume: 0.5
         sound-pitch: 1.2
       left-click:
         type: NONE
 
-# ─── MESSAGES AUTOMATIQUES ───────────────────────────────
-# Placeholders : %player_name%, %server_online%, %server_max%
-# Multi-lignes  : séparez avec | dans un même message
-auto-messages:
-  enabled: true
-  groups:
+    hub:
+      slot: 8
+      material: NETHER_STAR
+      name: "&d✦ &5Hub &d✦"
+      lore:
+        - "&7Retourner au Hub"
+      enchanted: true
+      right-click:
+        type: COMMAND
+        command: "hub"
+        sound: ENTITY_ENDERMAN_TELEPORT
+        sound-volume: 1.0
+        sound-pitch: 1.0
+      left-click:
+        type: COMMAND
+        command: "hub"
 
-    pub:
-      enabled: true
-      interval: 120       # secondes
-      random: false       # false = séquentiel | true = aléatoire
-      messages:
-        - "&8[&6OriHub&8] &eVotez sur &fvote.oricube.fr !"
-        - "&8[&6OriHub&8] &eRejoignez notre Discord &8: &fdiscord.gg/oricube"
-        - "&8[&6OriHub&8] &7En ligne &8: &a%server_online% &7joueur(s)"
-
-    tips:
-      enabled: true
-      interval: 60
-      random: true
-      messages:
-        - "&8[&eTips&8] &7Double-sautez avec &fEspace x2 &7dans la hotbar !"
-        - "&8[&eTips&8] &7Utilisez &f/hub &7pour revenir au spawn."
-        - "&8[&eTips&8] &7Masquez les joueurs avec l'&fŒil d'Ender&7."
-        - "&8[&eTips&8] &7Rejoignez &fSurvie &7ou &fPvP &7via la Boussole !"
-
-# ─── SCOREBOARD ──────────────────────────────────────────
+# ─── SCOREBOARD ──────────────────────────────
 scoreboard:
   enabled: true
+  # Intervalle de mise à jour en ticks (20 = 1 seconde)
   update-interval: 20
+  # Titre animé (liste de titres qui défilent)
   title:
-    - "&6&l✦ &e&lORICUBE &6&l✦"
-    - "&e&l✦ &6&lORICUBE &e&l✦"
-  title-animation-interval: 10
+    - "&6&l✦ &e&lHUB &6&l✦"
+    - "&e&l✦ &6&lHUB &e&l✦"
+  title-animation-interval: 10   # Ticks entre chaque frame du titre
   lines:
+    # Supports PlaceholderAPI : %player_name%, %online_players%, etc.
     1: "&7&m────────────"
     2: " &7Joueur: &f%player_name%"
     3: " &7En ligne: &a%server_online%"
     4: " &7Ping: &f%player_ping%ms"
     5: "&7&m────────────"
-    6: " &ewww.oricube.fr"
+    6: " &ewww.tonserveur.fr"
     7: "&7&m────────────"
 
-# ─── TABLIST ─────────────────────────────────────────────
+# ─── TABLIST ─────────────────────────────────
 tablist:
-  enabled: false
+  enabled: true
+  update-interval: 40
+  header:
+    - ""
+    - "  &6&l✦ &e&lTon Serveur &6&l✦  "
+    - "  &7Joueurs en ligne: &f%server_online%/%server_max_players%  "
+    - ""
+  footer:
+    - ""
+    - "  &ewww.tonserveur.fr  "
+    - "  &7&oMerci de jouer avec nous !  "
+    - ""
+  # Animer header/footer (alterner les lignes de la liste)
+  animated: true
+  animation-interval: 30
 
-# ─── BOSSBAR ─────────────────────────────────────────────
+# ─── MESSAGES À LA CONNEXION ─────────────────
+join:
+  enabled: true
+  # Message dans le chat
+  message: "&8[&a+&8] &7%player_name% &fa rejoint le serveur."
+  # Titre à l'écran
+  title:
+    enabled: true
+    title: "&6&lBienvenue !"
+    subtitle: "&7Bonne session, &e%player_name%"
+    fade-in: 10
+    stay: 40
+    fade-out: 10
+  # Message dans la barre d'action
+  actionbar:
+    enabled: true
+    message: "&eServeur Hub &7- &fBonne session !"
+    duration: 60               # En ticks
+  # Son
+  sound:
+    enabled: true
+    type: ENTITY_PLAYER_LEVELUP
+    volume: 1.0
+    pitch: 1.0
+  # Feux d'artifice
+  firework:
+    enabled: false
+    count: 1
+
+# ─── MESSAGES À LA DÉCONNEXION ───────────────
+quit:
+  enabled: true
+  message: "&8[&c-&8] &7%player_name% &fa quitté le serveur."
+
+# ─── BOSSBAR ─────────────────────────────────
 bossbar:
   enabled: false
-  title: "&6&l✦ &eBienvenue sur Oricube &6&l✦"
-  color: YELLOW
-  style: SOLID
-  progress: 1.0
+  title: "&6&l✦ &eBienvenue sur le Hub &6&l✦"
+  color: YELLOW                # PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE
+  style: SOLID                 # SOLID, SEGMENTED_6, SEGMENTED_10, SEGMENTED_12, SEGMENTED_20
+  progress: 1.0                # 0.0 à 1.0
+  # Supprimer après X secondes (0 = permanent)
   duration: 0
+  # Animations (liste de titres)
+  animated: false
+  animation-lines:
+    - "&6&l✦ &eBienvenue sur le Hub &6&l✦"
+    - "&e&l✦ &6Bienvenue sur le Hub &e&l✦"
+  animation-interval: 20
 
-# ─── VANISH ──────────────────────────────────────────────
+# ─── VANISH ──────────────────────────────────
 vanish:
   hide-from-tab: true
-  fake-quit-message: true
+  fake-quit-message: true      # Simuler un message de déco quand un joueur se vanish
 
-# ─── VISIBILITÉ ──────────────────────────────────────────
+# ─── VISIBILITÉ DES JOUEURS ──────────────────
 visibility:
-  default: true
+  default: true                # true = joueurs visibles par défaut
+
+# ─── MESSAGES SYSTÈME ────────────────────────
+# (Voir messages.yml pour tous les messages)
+
+# ─── PERFORMANCES ────────────────────────────
+performance:
+  # Cache les données des joueurs
+  cache-player-data: true
+  # Utiliser des composants Adventure au lieu de legacy color codes
+  use-adventure: true
+  # Async task pour les opérations lourdes
+  use-async: true
+
+# ─── MESSAGES AUTOMATIQUES ───────────────────
+auto-messages:
+  enabled: true
+  # Mode simple : une liste plate de messages (interval en secondes)
+  interval: 300          # 5 minutes
+  random: false          # false = séquentiel, true = aléatoire
+  messages:
+    - "&8&m──────────────────────"
+    - "&6&l✦ &eTon Serveur &6&l✦"
+    - "&7Rejoins notre Discord : &fdiscord.gg/example"
+    - "&8&m──────────────────────"
+
+  # Mode avancé : groupes indépendants (décommente pour utiliser)
+  # groups:
+  #   annonces:
+  #     interval: 300        # secondes
+  #     random: false
+  #     messages:
+  #       - ["&8&m──────────────────────", "&6Annonce principale !", "&8&m──────────────────────"]
+  #       - ["&8&m──────────────────────", "&eVisite notre boutique !", "&8&m──────────────────────"]
+  #   conseils:
+  #     interval: 120
+  #     random: true
+  #     messages:
+  #       - ["&7Conseil: utilise &e/fly &7pour voler !"]
+  #       - ["&7Conseil: &e/hub &7pour revenir au spawn."]
+
+# ─── MENUS PERSONNALISÉS ─────────────────────
+# Les menus sont définis dans plugins/HubCore/menus/*.yml
+# Chaque fichier = un menu (ex: menus/selector.yml → ID "selector")
+# Ouvrir un menu: [OPEN_MENU] sur un item de hotbar, ou [MENU] dans une action
+# Exemple dans hotbar.items.compass.right-click:
+#   type: OPEN_MENU
+#   command: "example"   ← nom du fichier sans .yml
