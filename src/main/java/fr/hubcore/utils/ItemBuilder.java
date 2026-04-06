@@ -55,4 +55,7 @@ public final class ItemBuilder {
         item.setItemMeta(meta);
         return item;
     }
+
+    public void customModelData(int customModelData) {
+    }
 }
